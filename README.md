@@ -4,7 +4,7 @@
 
 **DeskFlow API** es un servicio REST **Backend** construido en **Node.js + TypeScript + Express + PostgreSQL**, diseñado con arquitectura en capas, control de acceso por roles (**RBAC**), motor de cálculo y seguimiento de **SLA**, documentación interactiva **OpenAPI / Swagger**, contenedorización **Docker multi-stage** y pipeline automatizado **CI con GitHub Actions**.
 
-**Frontend conectado:** [`deskflow-web`](https://github.com/NikolasMutis/deskflow-web) (React 19 + TypeScript + Vite + Docker Nginx + CI).
+**Frontend conectado:** [`deskflow-web`](https://github.com/NikolasMutis/deskflow-web) (React 19 + TypeScript + Vite + Docker Nginx + CI) · **Demo interactiva en vivo:** https://deskflow-web-silk.vercel.app
 
 ---
 
