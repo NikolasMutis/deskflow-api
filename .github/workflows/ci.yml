@@ -1,0 +1,99 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-and-tests:
+    name: Typecheck, Lint, Unit/API Tests & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: ESLint check
+        run: npm run lint
+
+      - name: Run unit and API tests
+        run: npm test
+
+      - name: Build production bundle
+        run: npm run build
+
+  postgres-integration:
+    name: PostgreSQL 16 Migration & Integration Tests
+    runs-on: ubuntu-latest
+    needs: quality-and-tests
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: deskflow
+          POSTGRES_PASSWORD: deskflow_ci_password
+          POSTGRES_DB: deskflow_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U deskflow -d deskflow_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      NODE_ENV: test
+      STORAGE_DRIVER: postgres
+      DATABASE_URL: postgresql://deskflow:deskflow_ci_password@localhost:5432/deskflow_test
+      JWT_SECRET: ci-postgres-integration-secret-key-at-least-32-chars
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run SQL migrations against PostgreSQL 16
+        run: npm run db:migrate
+
+      - name: Run PostgreSQL integration tests
+        run: npm run test:postgres
+
+  docker-build:
+    name: Verify Multi-Stage Docker Image & Compose
+    runs-on: ubuntu-latest
+    needs: quality-and-tests
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate docker-compose.yml syntax
+        run: docker compose config --quiet
+
+      - name: Build multi-stage production Docker image
+        run: docker build --target runtime -t deskflow-api:ci .
