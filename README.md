@@ -2,9 +2,11 @@
 
 [![CI Pipeline](https://github.com/NikolasMutis/deskflow-api/actions/workflows/ci.yml/badge.svg)](https://github.com/NikolasMutis/deskflow-api/actions/workflows/ci.yml)
 
-**DeskFlow API** es un servicio REST **Backend** construido en **Node.js + TypeScript + Express + PostgreSQL**, diseñado con arquitectura en capas, control de acceso por roles (**RBAC**), motor de cálculo y seguimiento de **SLA**, documentación interactiva **OpenAPI / Swagger**, contenedorización **Docker multi-stage** y pipeline automatizado **CI con GitHub Actions**.
+**DeskFlow API** es un servicio REST **Backend** construido en **Node.js + TypeScript + Express + PostgreSQL**, diseñado con arquitectura en capas, control de acceso por roles (**RBAC**), motor de cálculo y seguimiento de **SLA**, documentación interactiva **OpenAPI / Swagger**, contenedorización **Docker multi-stage**, despliegue declarativo en **Render** ([`render.yaml`](./render.yaml)) y pipeline automatizado **CI con GitHub Actions**.
 
-**Frontend conectado:** [`deskflow-web`](https://github.com/NikolasMutis/deskflow-web) (React 19 + TypeScript + Vite + Docker Nginx + CI) · **Demo interactiva en vivo:** https://deskflow-web-silk.vercel.app
+- **API en vivo (Render + PostgreSQL):** https://deskflow-api-z1x8.onrender.com/health
+- **Swagger UI en vivo (OpenAPI 3.0):** https://deskflow-api-z1x8.onrender.com/docs
+- **Frontend conectado ([`deskflow-web`](https://github.com/NikolasMutis/deskflow-web)):** https://deskflow-web-silk.vercel.app *(soporta **Modo Demo** instantáneo y **API Real** conectada a Render + PostgreSQL).*
 
 ---
 
