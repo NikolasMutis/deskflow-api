@@ -1,0 +1,31 @@
+databases:
+  - name: deskflow-db
+    databaseName: deskflow
+    user: deskflow
+    plan: free
+
+services:
+  - type: web
+    name: deskflow-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: STORAGE_DRIVER
+        value: postgres
+      - key: DATABASE_SSL
+        value: "true"
+      - key: AUTO_SEED
+        value: "true"
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: CORS_ORIGIN
+        value: https://deskflow-web-silk.vercel.app,http://localhost:5173
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: deskflow-db
+          property: connectionString
